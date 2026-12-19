@@ -1,0 +1,267 @@
+---
+import type { Form as Props } from '~/types';
+import Button from '~/components/ui/Button.astro';
+
+const { action, inputs, textarea, disclaimer, button = 'Contact us', description = '' } = Astro.props;
+---
+
+<form
+  action={action}
+  method={action ? 'POST' : undefined}
+  data-contact-form={action ? 'true' : undefined}
+>
+  {
+    action && (
+      <input type="text" name="_gotcha" class="hidden" tabindex="-1" autocomplete="off" aria-hidden="true" />
+    )
+  }
+
+  {
+    inputs &&
+      inputs.map(
+        ({ type = 'text', name, label = '', autocomplete = 'on', placeholder = '' }) =>
+          name && (
+            <div class="mb-6">
+              {label && (
+                <label for={name} class="block text-sm font-medium mb-1">
+                  {label}
+                </label>
+              )}
+              <input
+                type={type}
+                name={name}
+                id={name}
+                autocomplete={autocomplete}
+                placeholder={placeholder}
+                required={Boolean(action)}
+                class="py-3 px-4 block w-full text-md rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-slate-900 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition"
+              />
+            </div>
+          )
+      )
+  }
+
+  {
+    textarea && (
+      <div>
+        <label for="textarea" class="block text-sm font-medium mb-1">
+          {textarea.label}
+        </label>
+        <textarea
+          id="textarea"
+          name={textarea.name ? textarea.name : 'message'}
+          rows={textarea.rows ? textarea.rows : 4}
+          placeholder={textarea.placeholder}
+          required={Boolean(action)}
+          class="py-3 px-4 block w-full text-md rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-slate-900 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition"
+        />
+      </div>
+    )
+  }
+
+  {
+    disclaimer && (
+      <div class="mt-4 flex items-start">
+        <div class="flex mt-0.5">
+          <input
+            id="disclaimer"
+            name="disclaimer"
+            type="checkbox"
+            required={Boolean(action)}
+            class="cursor-pointer mt-0.5 h-4 w-4 rounded border border-gray-300 dark:border-gray-600 accent-primary"
+          />
+        </div>
+        <div class="ml-3">
+          <label for="disclaimer" class="cursor-pointer select-none text-sm text-gray-600 dark:text-gray-400">
+            {disclaimer.label}
+          </label>
+        </div>
+      </div>
+    )
+  }
+
+  {
+    button && (
+      <div class="mt-8 grid">
+        <Button variant="primary" type="submit" data-submit-btn>
+          {button}
+        </Button>
+      </div>
+    )
+  }
+
+  <div
+    data-form-status
+    role="status"
+    aria-live="polite"
+    class="hidden mt-4 rounded-lg border px-4 py-3 text-sm"
+  ></div>
+
+  {
+    description && (
+      <div class="mt-3 text-center">
+        <p class="text-sm text-gray-600 dark:text-gray-400">{description}</p>
+      </div>
+    )
+  }
+</form>
+
+<script>
+  const bindContactForms = () => {
+    const forms = document.querySelectorAll<HTMLFormElement>('form[data-contact-form="true"]');
+    forms.forEach((form) => {
+      if (form.dataset.bound === 'true') return;
+      form.dataset.bound = 'true';
+
+      const statusEl = form.querySelector<HTMLElement>('[data-form-status]');
+      const submitBtn = form.querySelector<HTMLButtonElement>('button[type="submit"]');
+      const originalLabel = submitBtn?.textContent?.trim() || 'Send message';
+
+      const setStatus = (type: 'success' | 'error' | 'info', message: string, mailtoUrl?: string) => {
+        if (!statusEl) return;
+        statusEl.classList.remove(
+          'hidden',
+          'bg-emerald-50',
+          'border-emerald-200',
+          'text-emerald-800',
+          'dark:bg-emerald-950/50',
+          'dark:border-emerald-800',
+          'dark:text-emerald-200',
+          'bg-red-50',
+          'border-red-200',
+          'text-red-800',
+          'dark:bg-red-950/50',
+          'dark:border-red-800',
+          'dark:text-red-200',
+          'bg-blue-50',
+          'border-blue-200',
+          'text-blue-800',
+          'dark:bg-blue-950/50',
+          'dark:border-blue-800',
+          'dark:text-blue-200'
+        );
+
+        if (type === 'success') {
+          statusEl.classList.add(
+            'bg-emerald-50',
+            'border-emerald-200',
+            'text-emerald-800',
+            'dark:bg-emerald-950/50',
+            'dark:border-emerald-800',
+            'dark:text-emerald-200'
+          );
+        } else if (type === 'info') {
+          statusEl.classList.add(
+            'bg-blue-50',
+            'border-blue-200',
+            'text-blue-800',
+            'dark:bg-blue-950/50',
+            'dark:border-blue-800',
+            'dark:text-blue-200'
+          );
+        } else {
+          statusEl.classList.add(
+            'bg-red-50',
+            'border-red-200',
+            'text-red-800',
+            'dark:bg-red-950/50',
+            'dark:border-red-800',
+            'dark:text-red-200'
+          );
+        }
+
+        statusEl.textContent = message;
+        if (mailtoUrl) {
+          const link = document.createElement('a');
+          link.href = mailtoUrl;
+          link.textContent = 'Send via your email app';
+          link.className = 'underline font-semibold ml-1';
+          statusEl.appendChild(link);
+        }
+      };
+
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const action = form.getAttribute('action');
+        if (!action) return;
+
+        const formData = new FormData(form);
+        // Ignore spam bots filling hidden honeypot
+        if (String(formData.get('_gotcha') || '').trim() !== '') return;
+
+        const name = String(formData.get('name') || '').trim();
+        const email = String(formData.get('email') || '').trim();
+        const message = String(formData.get('message') || '').trim();
+
+        const mailtoFallback = `mailto:ritikachawla2006@gmail.com?subject=${encodeURIComponent(
+          `Portfolio message from ${name || 'Visitor'}`
+        )}&body=${encodeURIComponent(`Name: ${name}\nEmail: ${email}\n\n${message}`)}`;
+
+        if (submitBtn) {
+          submitBtn.disabled = true;
+          submitBtn.textContent = 'Sending...';
+        }
+        setStatus('info', 'Sending your message...');
+
+        const controller = new AbortController();
+        const timeoutId = window.setTimeout(() => controller.abort(), 15000);
+
+        try {
+          const response = await fetch(action, {
+            method: 'POST',
+            signal: controller.signal,
+            headers: {
+              'Content-Type': 'application/json',
+              Accept: 'application/json',
+            },
+            body: JSON.stringify({
+              name,
+              email,
+              message,
+              _subject: `Portfolio message from ${name || 'Visitor'}`,
+            }),
+          });
+
+          const data = (await response.json().catch(() => ({}))) as {
+            ok?: boolean;
+            error?: string;
+            errors?: Array<{ message?: string }>;
+          };
+
+          if (response.ok) {
+            setStatus('success', 'Message sent! Thank you for reaching out — I will get back to you soon.');
+            form.reset();
+          } else {
+            const errMsg =
+              data.errors?.map((item) => item.message).filter(Boolean).join(', ') ||
+              data.error ||
+              'Could not send message right now. ';
+            setStatus('error', `${errMsg} `, mailtoFallback);
+          }
+        } catch (err) {
+          const timedOut = err instanceof DOMException && err.name === 'AbortError';
+          setStatus(
+            'error',
+            timedOut
+              ? 'The request timed out. '
+              : 'Network error while sending your message. ',
+            mailtoFallback
+          );
+        } finally {
+          window.clearTimeout(timeoutId);
+          if (submitBtn) {
+            submitBtn.disabled = false;
+            submitBtn.textContent = originalLabel;
+          }
+        }
+      });
+    });
+  };
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', bindContactForms, { once: true });
+  } else {
+    bindContactForms();
+  }
+  document.addEventListener('astro:page-load', bindContactForms);
+</script>

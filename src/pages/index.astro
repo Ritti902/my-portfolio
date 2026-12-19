@@ -1,0 +1,494 @@
+---
+import Layout from '~/layouts/PageLayout.astro';
+
+import Hero from '~/components/widgets/Hero.astro';
+import Content from '~/components/widgets/Content.astro';
+import Stats from '~/components/widgets/Stats.astro';
+import Steps from '~/components/widgets/Steps.astro';
+import Features3 from '~/components/widgets/Features3.astro';
+import Projects from '~/components/widgets/Projects.astro';
+import CallToAction from '~/components/widgets/CallToAction.astro';
+import StructuredData from '~/components/common/StructuredData.astro';
+import { SITE } from 'astrowind:config';
+import { getPermalink } from '~/utils/permalinks';
+
+const metadata = {
+  title: 'Ritika Chawla — Data Scientist & Developer',
+  description:
+    'Portfolio of Ritika Chawla featuring data analytics dashboards, machine learning & computer vision systems, and full-stack AI web applications.',
+  ignoreTitleTemplate: true,
+};
+
+const structuredData = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    '@id': `${SITE?.site}/#website`,
+    name: SITE?.name,
+    url: SITE?.site,
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Person',
+    name: 'Ritika Chawla',
+    url: SITE?.site,
+    jobTitle: 'Data Scientist',
+    email: 'mailto:ritikachawla2006@gmail.com',
+    sameAs: ['https://github.com/Ritti902'],
+  },
+];
+---
+
+<Layout metadata={metadata}>
+  <StructuredData slot="head" schema={structuredData} />
+
+  <!-- Hero Widget ******************* -->
+
+  <Hero
+    id="hero"
+    actions={[
+      {
+        variant: 'primary',
+        text: 'View projects',
+        href: '#portfolio',
+        icon: 'tabler:layout-grid',
+      },
+      {
+        text: 'View Resume',
+        href: getPermalink('/resume'),
+        icon: 'tabler:file-text',
+      },
+    ]}
+  >
+    <Fragment slot="bg">
+      <div class="aurora-stage">
+        <div class="hero-dot-grid"></div>
+        <div class="aurora-orb aurora-orb-1"></div>
+        <div class="aurora-orb aurora-orb-2"></div>
+        <div class="aurora-orb aurora-orb-3"></div>
+      </div>
+    </Fragment>
+
+    <Fragment slot="title">
+      <span class="mb-5 flex justify-center">
+        <span class="role-pill text-xs sm:text-sm font-semibold tracking-wide text-secondary dark:text-blue-200">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span class="role-rotator" data-role-rotator>
+            <span class="role-item is-active" data-role-item>Data Scientist</span>
+            <span class="role-item" data-role-item>Power BI &amp; Analytics</span>
+            <span class="role-item" data-role-item>Computer Vision &amp; ML</span>
+            <span class="role-item" data-role-item>Full-Stack AI Developer</span>
+          </span>
+        </span>
+      </span>
+      Hi, I'm <span class="text-gradient-animated">Ritika Chawla</span>
+    </Fragment>
+
+    <Fragment slot="subtitle">
+      Final-year B.Tech student in Artificial Intelligence &amp; Data Science (CGPA 8.3/10) building interactive
+      Power BI dashboards, real-time computer vision models, and end-to-end AI applications.
+    </Fragment>
+  </Hero>
+
+  <!-- About Content Widget ********** -->
+
+  <Content
+    id="about"
+    columns={2}
+    items={[
+      {
+        icon: 'tabler:brand-github',
+        title: 'GitHub',
+        description: 'Browse source code, notebooks, and dashboards.',
+        callToAction: {
+          target: '_blank',
+          text: '@Ritti902',
+          href: 'https://github.com/Ritti902',
+        },
+      },
+      {
+        icon: 'tabler:mail',
+        title: 'Email',
+        description: 'Reach out for collaborations or opportunities.',
+        callToAction: {
+          text: 'ritikachawla2006@gmail.com',
+          href: 'mailto:ritikachawla2006@gmail.com',
+        },
+      },
+    ]}
+    image={{
+      src: '~/assets/images/ritika-avatar.jpg',
+      alt: 'Ritika Chawla GitHub avatar',
+      loading: 'eager',
+    }}
+  >
+    <Fragment slot="content">
+      <h2 class="text-2xl font-bold tracking-tight dark:text-white sm:text-3xl mb-2">About me</h2>
+      <p>
+        I'm a final-year B.Tech student in Artificial Intelligence &amp; Data Science at Modern Institute of Technology
+        and Research Centre, Rajasthan (2023–2027), with hands-on experience in data analytics, business intelligence,
+        and AI-driven application development.
+      </p>
+      <br />
+      <p>
+        Proficient in Python, SQL, Power BI, Tableau, and machine learning — with practical experience cleaning
+        multi-source datasets, building interactive KPI dashboards, performing EDA, and shipping end-to-end technical
+        solutions.
+      </p>
+    </Fragment>
+
+    <Fragment slot="bg">
+      <div class="absolute inset-0 bg-blue-50 dark:bg-transparent"></div>
+    </Fragment>
+  </Content>
+
+  <!-- Stats Widget ****************** -->
+
+  <Stats
+    id="stats"
+    countUp
+    stats={[
+      { title: 'Current CGPA', amount: '8.3/10' },
+      { title: 'Featured projects', amount: '9' },
+      { title: 'Industrial trainings', amount: '3' },
+      { title: 'Data cleanup gain', amount: '30%' },
+    ]}
+  />
+
+  <!-- Tech Stack Marquee ************ -->
+
+  <section aria-label="Core technology stack" class="not-prose py-6 border-y border-gray-200/70 dark:border-slate-800/80 bg-blue-50/40 dark:bg-slate-900/40">
+    <div class="marquee-mask max-w-7xl mx-auto px-4 sm:px-6">
+      <div class="marquee-track">
+        {
+          [
+            'Python',
+            'SQL',
+            'Power BI',
+            'DAX',
+            'Jupyter',
+            'PyTorch',
+            'YOLOv8',
+            'OpenCV',
+            'MediaPipe',
+            'Diffusers',
+            'FastAPI',
+            'React',
+            'TypeScript',
+            'Go Fiber',
+            'MongoDB',
+            'Redis',
+            'Supabase',
+            'Docker',
+            'Python',
+            'SQL',
+            'Power BI',
+            'DAX',
+            'Jupyter',
+            'PyTorch',
+            'YOLOv8',
+            'OpenCV',
+            'MediaPipe',
+            'Diffusers',
+            'FastAPI',
+            'React',
+            'TypeScript',
+            'Go Fiber',
+            'MongoDB',
+            'Redis',
+            'Supabase',
+            'Docker',
+          ].map((tech, idx) => (
+            <span
+              aria-hidden={idx >= 18 ? 'true' : undefined}
+              class="inline-flex items-center gap-2 whitespace-nowrap rounded-full border border-gray-200/90 bg-white/85 px-4 py-1.5 text-sm font-medium text-heading shadow-xs transition-colors hover:border-primary/40 hover:text-primary dark:border-slate-700/80 dark:bg-slate-900/80 dark:text-slate-200 dark:hover:border-blue-400/50 dark:hover:text-blue-300"
+            >
+              <span class="h-1.5 w-1.5 rounded-full bg-gradient-to-r from-blue-500 to-violet-500" aria-hidden="true" />
+              {tech}
+            </span>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Resume Timeline Sections ****** -->
+
+  <Steps
+    id="resume"
+    tagline="Resume"
+    title="Work Experience"
+    items={[
+      {
+        title:
+          'Data Analyst Intern <br /> <span class="font-normal">Cadsetgo Design Tech Pvt. Ltd., Bhiwadi, Rajasthan</span> <br /> <span class="text-sm font-normal text-primary">May 2026 — Jun 2026 · 45 days</span>',
+        description:
+          'Analyzed sales performance across product lines to uncover revenue trends and regional performance gaps. Cleaned and preprocessed multi-source sales datasets using Python (Pandas, NumPy), reducing data inconsistencies by ~30% and improving reporting accuracy. Built KPI dashboards for monthly/quarterly metrics, ran EDA on top and underperforming segments, and compiled a structured report with business recommendations.',
+        icon: 'tabler:briefcase',
+      },
+    ]}
+    classes={{ container: 'max-w-3xl pb-4 md:pb-6' }}
+  />
+
+  <Steps
+    id="education"
+    title="Education"
+    items={[
+      {
+        title:
+          'B.Tech — Artificial Intelligence &amp; Data Science <br /> <span class="font-normal">Modern Institute of Technology and Research Centre, Rajasthan</span> <br /> <span class="text-sm font-normal text-primary">2023 — 2027 · CGPA (Current): 8.3/10</span>',
+        icon: 'tabler:school',
+      },
+      {
+        title:
+          'Senior Secondary (Science — PCM) <br /> <span class="font-normal">Achievers Academy, Rajasthan</span> <br /> <span class="text-sm font-normal">2021 — 2023 · 70%</span>',
+        icon: 'tabler:school',
+      },
+    ]}
+    classes={{ container: 'max-w-3xl py-4 md:py-6' }}
+  />
+
+  <Steps
+    id="training"
+    title="Industrial Training"
+    items={[
+      {
+        title:
+          'Machine Learning, Power BI &amp; Tableau <br /> <span class="font-normal">Industrial Training, NASSCOM</span> <br /> <span class="text-sm font-normal">Sep 2025 · 45 days</span>',
+        icon: 'tabler:certificate',
+      },
+      {
+        title:
+          'NLP, Deep Learning &amp; GPT Technologies <br /> <span class="font-normal">Summer Internship, Internshala</span> <br /> <span class="text-sm font-normal">July 2025 · 45 days</span>',
+        icon: 'tabler:certificate',
+      },
+      {
+        title:
+          'AI &amp; GenAI Fundamentals <br /> <span class="font-normal">Bootcamp, Google</span>',
+        icon: 'tabler:sparkles',
+      },
+    ]}
+    callToAction={{
+      text: 'View Full Resume & Print PDF',
+      href: getPermalink('/resume'),
+      icon: 'tabler:file-text',
+    }}
+    classes={{ container: 'max-w-3xl pt-4 md:pt-6' }}
+  />
+
+  <!-- Skills (Features3 Widget) ***** -->
+
+  <Features3
+    id="skills"
+    title="Skills & Tech Stack"
+    subtitle="Tools and technologies used across my public GitHub repositories."
+    columns={3}
+    defaultIcon="tabler:point-filled"
+    items={[
+      {
+        title: 'Python & SQL',
+        description: 'EDA, Data Cleaning, Data Wrangling, Feature Engineering, Pandas, NumPy, and Scikit-learn.',
+      },
+      {
+        title: 'Visualization & BI',
+        description: 'Power BI, DAX, Power Query, Tableau, Excel, and interactive KPI dashboard development.',
+      },
+      {
+        title: 'Machine Learning',
+        description: 'Regression, Classification, Clustering, Model Evaluation, and Scikit-learn workflows.',
+      },
+      {
+        title: 'AI & Deep Learning',
+        description: 'Deep Learning, Generative AI, LLMs, Computer Vision, NLP, PyTorch, and Transformers.',
+      },
+      {
+        title: 'Computer Vision',
+        description: 'OpenCV, YOLOv8, MediaPipe 21-point hand tracking, face recognition, and optical flow analysis.',
+      },
+      {
+        title: 'Databases',
+        description: 'MySQL, SQLite, PostgreSQL, MongoDB, Redis, and Supabase data layers.',
+      },
+      {
+        title: 'Analytics & AI Tools',
+        description: 'Jupyter Notebook, Google Colab, Streamlit, Diffusers, MoviePy, Git, and GitHub.',
+      },
+      {
+        title: 'Frontend Development',
+        description: 'React, TypeScript, Vite, Tailwind CSS, TanStack Query, Zustand, Radix UI, and Leaflet maps.',
+      },
+      {
+        title: 'Backend & Dev Tools',
+        description: 'FastAPI, Uvicorn, Flask, Go with Fiber, JWT auth, Docker Compose, Vitest, and ESLint.',
+      },
+    ]}
+  >
+    <Fragment slot="bg">
+      <div class="absolute inset-0 bg-blue-50 dark:bg-transparent"></div>
+    </Fragment>
+  </Features3>
+
+  <!-- Projects Widget *************** -->
+
+  <Projects
+    id="portfolio"
+    tagline="GitHub Portfolio"
+    title="Featured Projects"
+    subtitle="Nine public projects spanning data analytics, Power BI, computer vision, generative AI, and full-stack web engineering — each linked directly to its source repository."
+    columns={3}
+    items={[
+      {
+        title: 'Restaurant Analytics & Insights',
+        description:
+          'End-to-end analytics project combining four Jupyter notebooks (cleaning, EDA, performance, customer insights) with an interactive Power BI dashboard.',
+        image: {
+          src: '~/assets/images/projects/restaurant-analytics.png',
+          alt: 'Restaurant Business Intelligence Power BI dashboard overview',
+        },
+        tags: ['Python', 'SQL', 'Jupyter', 'Power BI'],
+        result: '10K restaurants · 1M votes analyzed',
+        href: 'https://github.com/Ritti902/Restaurant-analytics-insights',
+        linkText: 'View on GitHub',
+      },
+      {
+        title: 'Retail Sales Analytics',
+        description:
+          'Interactive Power BI dashboard exploring monthly revenue trends, Electronics/Clothing/Beauty categories, customer segments, and demographics.',
+        image: {
+          src: '~/assets/images/projects/retail-sales.png',
+          alt: 'Retail Sales Analytics Power BI dashboard',
+        },
+        tags: ['Power BI', 'DAX', 'Python', 'SQL'],
+        result: '456K revenue · 1K transactions · 2,514 units',
+        href: 'https://github.com/Ritti902/Retail-Sales-Analytics',
+        linkText: 'View on GitHub',
+      },
+      {
+        title: 'DreamScape AI',
+        description:
+          'Creative AI platform that detects emotion in text prompts, expands them into rich visual direction, and generates artwork, music, and short cinematic videos.',
+        image: {
+          src: '~/assets/images/projects/dreamscape-ai.jpg',
+          alt: 'DreamScape AI creative platform illustration',
+        },
+        tags: ['Python', 'FastAPI', 'React', 'Diffusers'],
+        result: 'Async AI pipeline: image, music & video',
+        href: 'https://github.com/Ritti902/Dream-Scape-AI',
+        linkText: 'View on GitHub',
+      },
+      {
+        title: 'SpendSync',
+        description:
+          'Full-stack personal finance and expense tracking app with JWT access/refresh auth, budgets, category tracking, analytics views, and Docker local services.',
+        image: {
+          src: '~/assets/images/projects/spendsync.jpg',
+          alt: 'SpendSync personal finance analytics illustration',
+        },
+        tags: ['TypeScript', 'React', 'Go', 'MongoDB'],
+        result: 'Full-stack Go Fiber + Redis + Docker',
+        href: 'https://github.com/Ritti902/SpendSync',
+        linkText: 'View on GitHub',
+      },
+      {
+        title: 'Blood Donation Platform',
+        description:
+          'Web platform matching blood donors and recipients by blood group and geographic location using interactive Leaflet maps, Supabase, and request workflows.',
+        image: {
+          src: '~/assets/images/projects/blood-donation.jpg',
+          alt: 'Blood Donation donor-recipient matching illustration',
+        },
+        tags: ['TypeScript', 'React', 'Supabase', 'Leaflet'],
+        result: 'Map-based donor & recipient matching',
+        href: 'https://github.com/Ritti902/Blood-Donation',
+        linkText: 'View on GitHub',
+      },
+      {
+        title: 'Emotion Detection System',
+        description:
+          'Real-time facial emotion detection pipeline using YOLOv8 Nano for face detection and a custom ~67K-parameter CNN trained on FER2013 for 7 emotion classes.',
+        image: {
+          src: '~/assets/images/projects/emotion-detection.jpg',
+          alt: 'Emotion Detection System computer vision illustration',
+        },
+        tags: ['Python', 'PyTorch', 'YOLOv8', 'OpenCV'],
+        result: '7 emotions · 40–60 FPS CPU / 100+ GPU',
+        href: 'https://github.com/Ritti902/Emotion-Detection',
+        linkText: 'View on GitHub',
+      },
+      {
+        title: 'Smart Attendance System',
+        description:
+          'Automated classroom attendance system supporting contactless face recognition, RFID card scanning, anti-proxy checks, JWT auth, and CSV/Excel report export.',
+        image: {
+          src: '~/assets/images/projects/smart-attendance.svg',
+          alt: 'Smart Attendance System biometric illustration',
+        },
+        tags: ['Python', 'Flask', 'OpenCV', 'SQLite'],
+        result: 'Multi-modal face recognition + RFID',
+        href: 'https://github.com/Ritti902/Smart-attendance-',
+        linkText: 'View on GitHub',
+      },
+      {
+        title: 'Hand Gesture Recognition',
+        description:
+          'Real-time webcam gesture recognition tracking 21 MediaPipe hand landmarks for touchless system control, virtual navigation, and accessibility tools.',
+        image: {
+          src: '~/assets/images/projects/hand-gesture.jpg',
+          alt: 'Hand Gesture Recognition landmark illustration',
+        },
+        tags: ['Python', 'OpenCV', 'MediaPipe', 'NumPy'],
+        result: '21 hand landmarks · ~92% accuracy',
+        href: 'https://github.com/Ritti902/Hand-Gesture',
+        linkText: 'View on GitHub',
+      },
+      {
+        title: 'Deepfake Video Detection',
+        description:
+          'Ensemble deep learning system combining CNN-LSTM temporal analysis, ResNet50 facial features, and optical flow motion cues to detect manipulated videos.',
+        image: {
+          src: '~/assets/images/projects/deepfake-detection.jpg',
+          alt: 'Deepfake Video Detection forensics illustration',
+        },
+        tags: ['Python', 'CNN-LSTM', 'ResNet50', 'OpenCV'],
+        result: '94.2% FaceForensics++ benchmark',
+        href: 'https://github.com/Ritti902/Deepfake-Video-Detection',
+        linkText: 'View on GitHub',
+      },
+    ]}
+    callToAction={{
+      variant: 'secondary',
+      text: 'See all repositories on GitHub',
+      href: 'https://github.com/Ritti902?tab=repositories',
+      target: '_blank',
+      icon: 'tabler:brand-github',
+    }}
+  />
+
+  <!-- CallToAction Widget *********** -->
+
+  <CallToAction
+    title="Let's work together"
+    subtitle="Have a data analytics, ML/computer vision, or full-stack project in mind? Feel free to reach out or explore my code on GitHub."
+    actions={[
+      {
+        variant: 'primary',
+        text: 'Get in touch',
+        href: getPermalink('/contact#form'),
+        icon: 'tabler:mail',
+      },
+      {
+        text: 'View Resume',
+        href: getPermalink('/resume'),
+        icon: 'tabler:file-text',
+      },
+    ]}
+  >
+    <Fragment slot="bg">
+      <div class="aurora-stage">
+        <div class="absolute inset-0 bg-blue-50/70 dark:bg-transparent"></div>
+        <div class="aurora-orb aurora-orb-1" style="opacity:0.22; top:-12rem; left:10%;"></div>
+        <div class="aurora-orb aurora-orb-2" style="opacity:0.2; bottom:-12rem; top:auto; right:8%;"></div>
+      </div>
+    </Fragment>
+  </CallToAction>
+</Layout>

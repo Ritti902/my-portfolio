@@ -1,0 +1,664 @@
+@import 'tailwindcss';
+
+@plugin "@tailwindcss/typography";
+
+/* shadcn/ui-compatible tokens derived from the --aw-* variables. */
+@import './shadcn.css';
+
+@variant dark (&:where(.dark, .dark *));
+
+@custom-variant intersect (&:not([no-intersect]));
+
+@theme {
+  --color-primary: var(--aw-color-primary);
+  --color-secondary: var(--aw-color-secondary);
+  --color-accent: var(--aw-color-accent);
+  --color-heading: var(--aw-color-text-heading);
+  --color-default: var(--aw-color-text-default);
+  --color-muted: var(--aw-color-text-muted);
+  --color-link: var(--aw-color-link, var(--aw-color-primary));
+
+  --font-sans:
+    var(--aw-font-sans, ui-sans-serif), ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+    'Segoe UI Symbol', 'Noto Color Emoji';
+  --font-serif: var(--aw-font-serif, ui-serif), ui-serif, Georgia, Cambria, 'Times New Roman', Times, serif;
+  --font-heading: var(--aw-font-heading, ui-sans-serif), ui-sans-serif, system-ui, sans-serif;
+
+  --animate-fade: fadeInUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+
+  @keyframes fadeInUp {
+    0% {
+      opacity: 0;
+      transform: translateY(1rem);
+    }
+    100% {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
+
+@utility bg-page {
+  background-color: var(--aw-color-bg-page);
+}
+
+@utility bg-dark {
+  background-color: var(--aw-color-bg-page-dark);
+}
+
+@utility text-page {
+  color: var(--aw-color-text-default);
+}
+
+@utility text-muted {
+  color: var(--aw-color-text-muted);
+}
+
+@utility btn {
+  @apply inline-flex items-center justify-center rounded-full border-gray-400 border bg-transparent font-medium text-center text-base text-page leading-snug transition py-3.5 px-6 md:px-8 ease-in duration-200 focus:ring-blue-500 focus:ring-offset-blue-200 focus:ring-2 focus:ring-offset-2 hover:bg-gray-100 hover:border-gray-600 dark:text-slate-300 dark:border-slate-500 dark:hover:bg-slate-800 dark:hover:border-slate-800 cursor-pointer;
+}
+
+@utility btn-primary {
+  @apply btn font-semibold bg-primary text-white border-primary hover:bg-secondary hover:border-secondary hover:text-white dark:text-white dark:bg-primary dark:border-primary dark:hover:border-secondary dark:hover:bg-secondary;
+}
+
+@utility btn-secondary {
+  @apply btn;
+}
+
+@utility btn-tertiary {
+  @apply btn border-none shadow-none text-muted hover:text-gray-900 dark:text-gray-400 dark:hover:text-white;
+}
+
+/* Sticky header: solid page background on phones, translucent page background with blur on desktop. */
+#header.scroll > div:first-child {
+  @apply bg-page lg:backdrop-blur-md;
+  box-shadow: 0 0.375rem 1.5rem 0 rgb(140 152 164 / 13%);
+}
+@media (width >= 64rem) {
+  #header.scroll > div:first-child {
+    background-color: color-mix(in srgb, var(--aw-color-bg-page) 90%, transparent);
+  }
+}
+.dark #header.scroll > div:first-child,
+#header.scroll.dark > div:first-child {
+  @apply border-b border-gray-500/20;
+  box-shadow: none;
+}
+
+#header.expanded nav {
+  position: fixed;
+  top: 70px;
+  left: 0;
+  right: 0;
+  bottom: 70px !important;
+  padding: 0 5px;
+}
+
+.dropdown:focus .dropdown-menu,
+.dropdown:focus-within .dropdown-menu,
+.dropdown:hover .dropdown-menu {
+  display: block;
+}
+
+[astro-icon].icon-light > * {
+  stroke-width: 1.2;
+}
+
+[astro-icon].icon-bold > * {
+  stroke-width: 2.4;
+}
+
+[data-aw-toggle-menu] path {
+  @apply transition;
+}
+[data-aw-toggle-menu].expanded g > path:first-child {
+  @apply -rotate-45 translate-y-[15px] translate-x-[-3px];
+}
+[data-aw-toggle-menu].expanded g > path:last-child {
+  @apply rotate-45 translate-y-[-8px] translate-x-[14px];
+}
+
+/* Current page in the header navigation (set server-side in Header.astro and
+   kept in sync on client-side navigations). Override --aw-color-link in
+   CustomStyles.astro to change the colour. */
+#header nav .aw-link-active {
+  @apply text-link;
+}
+
+.dd *:first-child {
+  margin-top: 0;
+}
+
+/* Blog prose: inline code without the typography plugin's backticks, and
+   code blocks that follow the light/dark theme (Shiki dual themes). */
+.prose :where(code):not(:where(pre *)) {
+  background-color: color-mix(in oklab, var(--aw-color-text-default) 8%, transparent);
+  border-radius: 0.25rem;
+  padding: 0.125rem 0.375rem;
+  font-weight: 500;
+}
+.prose :where(code):not(:where(pre *))::before,
+.prose :where(code):not(:where(pre *))::after {
+  content: none;
+}
+.prose :where(pre.astro-code) {
+  border: 1px solid color-mix(in oklab, var(--aw-color-text-default) 12%, transparent);
+}
+.dark .astro-code,
+.dark .astro-code span {
+  color: var(--shiki-dark) !important;
+  background-color: var(--shiki-dark-bg) !important;
+}
+
+/* ==========================================================================
+   Portfolio Motion System
+   GPU-composited animations calibrated for light & dark mode, with
+   prefers-reduced-motion fallbacks.
+   ========================================================================== */
+
+/* Top reading / scroll progress bar */
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  z-index: 60;
+  transform-origin: left center;
+  transform: scaleX(0);
+  background: linear-gradient(90deg, rgb(1 97 239), rgb(109 40 217), rgb(6 182 212));
+  box-shadow: 0 0 12px rgb(99 102 241 / 45%);
+  pointer-events: none;
+  will-change: transform;
+}
+
+/* Flowing gradient text highlight */
+.text-gradient-animated {
+  background-image: linear-gradient(
+    110deg,
+    rgb(1 97 239) 0%,
+    rgb(109 40 217) 35%,
+    rgb(14 165 233) 65%,
+    rgb(1 97 239) 100%
+  );
+  background-size: 260% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: gradientFlow 7s ease-in-out infinite;
+}
+
+.dark .text-gradient-animated {
+  background-image: linear-gradient(
+    110deg,
+    rgb(96 165 250) 0%,
+    rgb(167 139 250) 35%,
+    rgb(56 189 248) 65%,
+    rgb(96 165 250) 100%
+  );
+}
+
+@keyframes gradientFlow {
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+/* Soft drifting aurora orbs behind hero & CTA */
+.aurora-stage {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.aurora-orb {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(68px);
+  opacity: 0.42;
+  will-change: transform;
+}
+
+.dark .aurora-orb {
+  opacity: 0.28;
+  filter: blur(84px);
+}
+
+.aurora-orb-1 {
+  width: 34rem;
+  height: 34rem;
+  top: -10rem;
+  left: -6rem;
+  background: radial-gradient(circle, rgb(59 130 246 / 65%) 0%, transparent 70%);
+  animation: orbFloatA 16s ease-in-out infinite;
+}
+
+.aurora-orb-2 {
+  width: 30rem;
+  height: 30rem;
+  top: -4rem;
+  right: -8rem;
+  background: radial-gradient(circle, rgb(139 92 246 / 60%) 0%, transparent 70%);
+  animation: orbFloatB 19s ease-in-out infinite;
+}
+
+.aurora-orb-3 {
+  width: 24rem;
+  height: 24rem;
+  bottom: -8rem;
+  left: 38%;
+  background: radial-gradient(circle, rgb(6 182 212 / 48%) 0%, transparent 70%);
+  animation: orbFloatC 22s ease-in-out infinite;
+}
+
+@keyframes orbFloatA {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(3.5rem, 2.5rem, 0) scale(1.08);
+  }
+}
+
+@keyframes orbFloatB {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-3rem, 3rem, 0) scale(1.1);
+  }
+}
+
+@keyframes orbFloatC {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(2.5rem, -2rem, 0) scale(1.06);
+  }
+}
+
+/* Subtle architectural dot grid fading smoothly into page */
+.hero-dot-grid {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(color-mix(in srgb, var(--aw-color-primary) 22%, transparent) 1px, transparent 1px);
+  background-size: 28px 28px;
+  -webkit-mask-image: radial-gradient(ellipse 75% 65% at 50% 35%, #000 35%, transparent 100%);
+  mask-image: radial-gradient(ellipse 75% 65% at 50% 35%, #000 35%, transparent 100%);
+  opacity: 0.65;
+  pointer-events: none;
+}
+
+.dark .hero-dot-grid {
+  background-image: radial-gradient(rgb(148 163 184 / 22%) 1px, transparent 1px);
+  opacity: 0.55;
+}
+
+/* Rotating role pill in hero */
+.role-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.375rem 0.95rem;
+  border-radius: 9999px;
+  border: 1px solid color-mix(in srgb, var(--aw-color-primary) 26%, transparent);
+  background: color-mix(in srgb, var(--aw-color-bg-page) 78%, transparent);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 4px 20px rgb(1 97 239 / 10%);
+}
+
+.dark .role-pill {
+  border-color: rgb(96 165 250 / 28%);
+  background: rgb(15 23 42 / 65%);
+  box-shadow: 0 4px 24px rgb(59 130 246 / 14%);
+}
+
+.status-dot {
+  position: relative;
+  display: inline-flex;
+  width: 0.5rem;
+  height: 0.5rem;
+}
+
+.status-dot::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  background: rgb(16 185 129);
+  animation: pingSoft 2.2s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+.status-dot::after {
+  content: '';
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 9999px;
+  background: rgb(16 185 129);
+}
+
+@keyframes pingSoft {
+  0% {
+    transform: scale(1);
+    opacity: 0.75;
+  }
+  75%,
+  100% {
+    transform: scale(2.6);
+    opacity: 0;
+  }
+}
+
+.role-rotator {
+  position: relative;
+  display: inline-grid;
+  align-items: center;
+  min-width: 12.75rem;
+  height: 1.35rem;
+  overflow: hidden;
+  text-align: left;
+}
+
+.role-item {
+  grid-area: 1 / 1;
+  opacity: 0;
+  transform: translateY(100%);
+  transition:
+    opacity 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+  white-space: nowrap;
+}
+
+.role-item.is-active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.role-item.is-exit {
+  opacity: 0;
+  transform: translateY(-100%);
+}
+
+/* Primary button light sheen + tactile press */
+.btn-primary {
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 6px 20px -6px rgb(1 97 239 / 55%);
+  transition:
+    transform 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.25s ease,
+    background-color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.btn-primary::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 20%, rgb(255 255 255 / 28%) 50%, transparent 80%);
+  transform: translateX(-120%);
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.btn-primary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 26px -6px rgb(1 97 239 / 65%);
+}
+
+.btn-primary:hover::after {
+  transform: translateX(120%);
+}
+
+.btn-primary:active,
+.btn-secondary:active {
+  transform: scale(0.98);
+}
+
+/* Smooth header link underline animation */
+@media (width >= 64rem) {
+  #header nav a {
+    position: relative;
+  }
+
+  #header nav a::after {
+    content: '';
+    position: absolute;
+    left: 1rem;
+    right: 1rem;
+    bottom: 0.45rem;
+    height: 2px;
+    border-radius: 9999px;
+    background: linear-gradient(90deg, var(--aw-color-primary), var(--aw-color-accent));
+    transform: scaleX(0);
+    transform-origin: center;
+    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  #header nav a:hover::after,
+  #header nav a.aw-link-active::after {
+    transform: scaleX(1);
+  }
+}
+
+/* About avatar halo & gentle float */
+.avatar-aura {
+  position: relative;
+}
+
+.avatar-aura::before {
+  content: '';
+  position: absolute;
+  inset: -0.65rem;
+  border-radius: 1.25rem;
+  background: linear-gradient(135deg, rgb(1 97 239 / 35%), rgb(109 40 217 / 35%), rgb(6 182 212 / 30%));
+  filter: blur(24px);
+  opacity: 0.55;
+  z-index: -1;
+  transition:
+    opacity 0.4s ease,
+    transform 0.5s ease;
+  animation: auraPulse 6s ease-in-out infinite;
+}
+
+.avatar-aura:hover::before {
+  opacity: 0.85;
+  transform: scale(1.03);
+}
+
+.avatar-aura img {
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.avatar-aura:hover img {
+  transform: translateY(-4px) scale(1.015);
+}
+
+@keyframes auraPulse {
+  0%,
+  100% {
+    opacity: 0.45;
+  }
+  50% {
+    opacity: 0.72;
+  }
+}
+
+/* Infinite tech stack marquee */
+.marquee-mask {
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 10%, #000 90%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0%, #000 10%, #000 90%, transparent 100%);
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  gap: 0.875rem;
+  animation: marqueeScroll 34s linear infinite;
+  will-change: transform;
+}
+
+.marquee-mask:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+@keyframes marqueeScroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+/* Project card pointer-tracking spotlight & sheen */
+.spotlight-card {
+  position: relative;
+  isolation: isolate;
+  transition:
+    transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.35s ease,
+    border-color 0.3s ease;
+}
+
+.spotlight-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    420px circle at var(--mx, -200px) var(--my, -200px),
+    rgb(59 130 246 / 14%),
+    transparent 60%
+  );
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.dark .spotlight-card::before {
+  background: radial-gradient(
+    420px circle at var(--mx, -200px) var(--my, -200px),
+    rgb(96 165 250 / 18%),
+    transparent 60%
+  );
+}
+
+.spotlight-card:hover::before {
+  opacity: 1;
+}
+
+.spotlight-card:hover {
+  box-shadow:
+    0 20px 40px -18px rgb(1 97 239 / 22%),
+    0 8px 20px -12px rgb(15 23 42 / 14%);
+}
+
+.dark .spotlight-card:hover {
+  box-shadow:
+    0 24px 48px -20px rgb(59 130 246 / 28%),
+    0 0 0 1px rgb(96 165 250 / 28%);
+}
+
+.card-sheen {
+  position: relative;
+  overflow: hidden;
+}
+
+.card-sheen::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(115deg, transparent 25%, rgb(255 255 255 / 26%) 50%, transparent 75%);
+  transform: translateX(-130%);
+  transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.group:hover .card-sheen::after {
+  transform: translateX(130%);
+}
+
+/* Skill & Timeline micro-interactions */
+.skill-card {
+  padding: 1rem 1.125rem;
+  border-radius: 1rem;
+  border: 1px solid transparent;
+  transition:
+    transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.25s ease,
+    border-color 0.25s ease,
+    box-shadow 0.28s ease;
+}
+
+.skill-card:hover {
+  transform: translateY(-3px);
+  background-color: color-mix(in srgb, var(--aw-color-bg-page) 88%, transparent);
+  border-color: color-mix(in srgb, var(--aw-color-primary) 22%, transparent);
+  box-shadow: 0 10px 26px -14px rgb(1 97 239 / 28%);
+}
+
+.dark .skill-card:hover {
+  background-color: rgb(15 23 42 / 72%);
+  border-color: rgb(96 165 250 / 26%);
+}
+
+.timeline-icon {
+  transition:
+    transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.3s ease,
+    border-color 0.3s ease;
+}
+
+.timeline-item:hover .timeline-icon {
+  transform: scale(1.1);
+  box-shadow: 0 0 0 6px color-mix(in srgb, var(--aw-color-primary) 14%, transparent);
+}
+
+/* Stats subtle hover glow */
+.stat-tile {
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.stat-tile:hover {
+  transform: translateY(-3px);
+}
+
+/* Reduced motion accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .text-gradient-animated,
+  .aurora-orb,
+  .status-dot::before,
+  .avatar-aura::before,
+  .marquee-track {
+    animation: none !important;
+  }
+
+  .role-item {
+    transition: none !important;
+  }
+
+  .spotlight-card,
+  .skill-card,
+  .timeline-icon,
+  .stat-tile,
+  .btn-primary,
+  .btn-primary::after,
+  .card-sheen::after {
+    transition: none !important;
+  }
+}

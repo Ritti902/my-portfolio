@@ -1,0 +1,68 @@
+---
+import Layout from '~/layouts/PageLayout.astro';
+import HeroText from '~/components/widgets/HeroText.astro';
+import ContactUs from '~/components/widgets/Contact.astro';
+import Features2 from '~/components/widgets/Features2.astro';
+
+const metadata = {
+  title: 'Contact',
+  description: 'Send a message directly to Ritika Chawla.',
+};
+---
+
+<Layout metadata={metadata}>
+  <HeroText
+    tagline="Contact"
+    title="Let's Connect!"
+    subtitle="Send me a message below and I'll receive it directly in my email"
+  />
+
+  <ContactUs
+    id="form"
+    action="https://formspree.io/f/maejdkpb"
+    title="Send a message"
+    inputs={[
+      {
+        type: 'text',
+        name: 'name',
+        label: 'Name',
+        placeholder: 'Your name',
+      },
+      {
+        type: 'email',
+        name: 'email',
+        label: 'Email',
+        placeholder: 'you@example.com',
+      },
+    ]}
+    textarea={{
+      label: 'Message',
+      placeholder: 'Write your message here...',
+    }}
+    button="Send message"
+  />
+
+  <Features2
+    title="Direct links"
+    columns={3}
+    items={[
+      {
+        title: 'Email',
+        description:
+          '<a class="text-primary hover:underline" href="mailto:ritikachawla2006@gmail.com">ritikachawla2006@gmail.com</a>',
+        icon: 'tabler:mail',
+      },
+      {
+        title: 'GitHub',
+        description:
+          '<a class="text-primary hover:underline" href="https://github.com/Ritti902" target="_blank" rel="noopener noreferrer">github.com/Ritti902</a>',
+        icon: 'tabler:brand-github',
+      },
+      {
+        title: 'Location',
+        description: 'Rajasthan, India',
+        icon: 'tabler:map-pin',
+      },
+    ]}
+  />
+</Layout>

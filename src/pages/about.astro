@@ -1,0 +1,87 @@
+---
+import Layout from '~/layouts/PageLayout.astro';
+import Hero from '~/components/widgets/Hero.astro';
+import Stats from '~/components/widgets/Stats.astro';
+import Steps2 from '~/components/widgets/Steps2.astro';
+import CallToAction from '~/components/widgets/CallToAction.astro';
+import { getPermalink } from '~/utils/permalinks';
+
+const metadata = {
+  title: 'About',
+  description:
+    'About Ritika Chawla — Final-year B.Tech AI & Data Science student specializing in data analytics, Power BI, machine learning, and computer vision.',
+};
+---
+
+<Layout metadata={metadata}>
+  <Hero
+    tagline="About Me"
+    image={{
+      src: '~/assets/images/ritika-avatar.jpg',
+      alt: 'Ritika Chawla',
+      aspect: 'auto',
+    }}
+  >
+    <Fragment slot="title">
+      Hi, I'm <span class="text-gradient-animated">Ritika Chawla</span>
+    </Fragment>
+
+    <Fragment slot="subtitle">
+      Final-year B.Tech student in Artificial Intelligence &amp; Data Science at Modern Institute of Technology and
+      Research Centre, Rajasthan (CGPA 8.3/10), with hands-on experience in data analytics, business intelligence,
+      and AI-driven application development.
+    </Fragment>
+  </Hero>
+
+  <Stats
+    title="Snapshot"
+    countUp
+    stats={[
+      { title: 'Current CGPA', amount: '8.3/10' },
+      { title: 'Featured projects', amount: '9' },
+      { title: 'Industrial trainings', amount: '3' },
+      { title: 'Data cleanup gain', amount: '30%' },
+    ]}
+  />
+
+  <Steps2
+    title="Highlights"
+    subtitle="Experience, education, and technical focus areas from my resume and GitHub portfolio."
+    items={[
+      {
+        title: 'Data Analyst Intern · Cadsetgo Design Tech Pvt. Ltd.',
+        description:
+          'Analyzed sales performance (May–Jun 2026), reduced data inconsistencies by ~30% using Python (Pandas, NumPy), built KPI dashboards, and delivered business recommendations.',
+      },
+      {
+        title: 'Data Analytics & Business Intelligence',
+        description:
+          'Cleaning, exploring, and modeling datasets with Python, SQL, and Power Query, then presenting insights through Power BI, DAX, Tableau, and Excel dashboards.',
+      },
+      {
+        title: 'AI, Machine Learning & Computer Vision',
+        description:
+          'Trained through NASSCOM, Internshala, and Google programs — building projects across Generative AI, NLP, PyTorch, YOLOv8, OpenCV, MediaPipe, and full-stack web apps.',
+      },
+    ]}
+  />
+
+  <CallToAction
+    title="Want the full picture?"
+    subtitle="View my full resume (with one-click Print / Save as PDF) or explore my repositories on GitHub."
+    actions={[
+      {
+        variant: 'primary',
+        text: 'View Resume',
+        href: getPermalink('/resume'),
+        icon: 'tabler:file-text',
+      },
+      {
+        text: 'View GitHub',
+        href: 'https://github.com/Ritti902',
+        target: '_blank',
+        icon: 'tabler:brand-github',
+      },
+    ]}
+  />
+</Layout>

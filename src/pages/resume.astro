@@ -1,0 +1,331 @@
+---
+import { Icon } from 'astro-icon/components';
+import Layout from '~/layouts/PageLayout.astro';
+
+const metadata = {
+  title: 'Resume',
+  description:
+    'Resume of Ritika Chawla — Final-year B.Tech AI & Data Science student specializing in Python, SQL, Power BI, Tableau, Machine Learning, and AI applications.',
+};
+
+const skillGroups = [
+  { label: 'Programming', value: 'Python, SQL' },
+  { label: 'Data Analytics', value: 'EDA, Data Cleaning, Data Wrangling, Feature Engineering' },
+  { label: 'Libraries', value: 'Pandas, NumPy, Scikit-learn' },
+  { label: 'Machine Learning', value: 'Regression, Classification, Clustering, Model Evaluation' },
+  { label: 'AI', value: 'Deep Learning, Generative AI, LLMs, Computer Vision, NLP' },
+  { label: 'Visualization', value: 'Power BI, Tableau, Excel, Dashboard Development' },
+  { label: 'Databases', value: 'MySQL, SQLite' },
+  { label: 'Tools', value: 'Jupyter Notebook, Google Colab, Git, GitHub, Streamlit' },
+];
+
+const resumeProjects = [
+  {
+    name: 'Retail Sales Analytics Dashboard',
+    tech: 'Microsoft Power BI, DAX, Power Query, Excel, CSV',
+    href: 'https://github.com/Ritti902/Retail-Sales-Analytics',
+    bullets: [
+      'Developed an interactive Power BI dashboard to analyze retail sales and revenue trends.',
+      'Cleaned and transformed datasets using Power Query for accurate analysis.',
+      'Created DAX measures to track revenue, transactions, units sold, and average transaction value.',
+      'Analyzed product performance and customer demographics to generate actionable business insights.',
+    ],
+  },
+  {
+    name: 'Restaurant Analytics & Insights',
+    tech: 'Python, SQL, Power BI, Pandas, Jupyter',
+    href: 'https://github.com/Ritti902/Restaurant-analytics-insights',
+    bullets: [
+      'Evaluated restaurant ratings, pricing, and cuisine trends to identify business performance patterns.',
+      'Cleaned and transformed datasets using Python, Pandas, and SQL.',
+      'Analyzed restaurant distribution and customer engagement using ratings, votes, and location data.',
+      'Developed an interactive Power BI dashboard to visualize KPIs and business insights.',
+    ],
+  },
+  {
+    name: 'DreamScape AI',
+    tech: 'Python, PyTorch, Transformers, Streamlit',
+    href: 'https://github.com/Ritti902/Dream-Scape-AI',
+    bullets: [
+      'Engineered a generative AI application to create high-quality visuals from user prompts using deep learning models.',
+      'Integrated transformer-based models and computer vision techniques for style generation and feature extraction.',
+      'Deployed an interactive Streamlit interface for real-time user input and output visualization.',
+      'Integrated model inference and output processing into an interactive Streamlit application.',
+    ],
+  },
+];
+
+const trainings = [
+  {
+    title: 'NLP, Deep Learning & GPT Technologies',
+    org: 'Summer Internship, Internshala',
+    period: 'July 2025 (45 days)',
+  },
+  {
+    title: 'Machine Learning, Power BI & Tableau',
+    org: 'Industrial Training, NASSCOM',
+    period: 'Sep 2025 (45 days)',
+  },
+  {
+    title: 'AI & GenAI Fundamentals',
+    org: 'Bootcamp, Google',
+    period: '',
+  },
+];
+---
+
+<Layout metadata={metadata}>
+  <section class="relative not-prose py-10 md:py-14 px-4 sm:px-6">
+    <!-- Ambient hero glow behind resume card (hidden in print) -->
+    <div class="aurora-stage print-hide">
+      <div class="hero-dot-grid"></div>
+      <div class="aurora-orb aurora-orb-1" style="opacity:0.22;"></div>
+      <div class="aurora-orb aurora-orb-2" style="opacity:0.2;"></div>
+    </div>
+
+    <div class="relative max-w-4xl mx-auto">
+      <!-- Top action bar (hidden when printing) -->
+      <div class="print-hide flex flex-wrap items-center justify-between gap-4 mb-6">
+        <a
+          href="/#resume"
+          class="inline-flex items-center gap-1.5 text-sm font-medium text-muted hover:text-primary transition-colors"
+        >
+          <Icon name="tabler:arrow-left" class="w-4 h-4" />
+          Back to portfolio
+        </a>
+
+        <div class="flex flex-wrap items-center gap-3">
+          <button
+            type="button"
+            data-print-resume
+            class="btn-primary py-2.5 px-5 text-sm inline-flex items-center gap-2"
+          >
+            <Icon name="tabler:download" class="w-4 h-4" />
+            Print / Save as PDF
+          </button>
+          <a
+            href="https://github.com/Ritti902"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-secondary py-2.5 px-5 text-sm inline-flex items-center gap-2"
+          >
+            <Icon name="tabler:brand-github" class="w-4 h-4" />
+            GitHub
+          </a>
+        </div>
+      </div>
+
+      <!-- Resume Sheet -->
+      <article
+        class="resume-sheet rounded-2xl border border-gray-200 bg-white/95 backdrop-blur-sm shadow-xl dark:border-slate-700/80 dark:bg-slate-900/90 p-7 sm:p-10 md:p-12 text-default"
+      >
+        <!-- Header -->
+        <header class="text-center pb-6 border-b border-gray-200 dark:border-slate-700/80">
+          <h1 class="text-3xl sm:text-4xl font-bold tracking-tight text-heading font-heading">Ritika Chawla</h1>
+          <div class="mt-3 flex flex-wrap items-center justify-center gap-x-4 gap-y-1.5 text-sm text-muted">
+            <a href="mailto:ritikachawla2006@gmail.com" class="inline-flex items-center gap-1.5 hover:text-primary">
+              <Icon name="tabler:mail" class="w-4 h-4 text-primary" />
+              ritikachawla2006@gmail.com
+            </a>
+            <span class="hidden sm:inline text-gray-300 dark:text-slate-600">|</span>
+            <a
+              href="https://github.com/Ritti902"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-1.5 hover:text-primary"
+            >
+              <Icon name="tabler:brand-github" class="w-4 h-4 text-primary" />
+              GitHub
+            </a>
+            <span class="hidden sm:inline text-gray-300 dark:text-slate-600">|</span>
+            <span class="inline-flex items-center gap-1.5">
+              <Icon name="tabler:map-pin" class="w-4 h-4 text-primary" />
+              Rajasthan, India
+            </span>
+          </div>
+        </header>
+
+        <!-- Summary -->
+        <section class="mt-6">
+          <h2 class="resume-section-title">Summary</h2>
+          <p class="text-sm sm:text-[0.95rem] leading-relaxed text-default/90">
+            Final-year B.Tech student in Artificial Intelligence &amp; Data Science with hands-on experience in data
+            analytics, business intelligence, and AI-driven application development. Proficient in Python, SQL, Power
+            BI, and machine learning, with practical experience in building interactive dashboards, performing EDA, and
+            developing end-to-end technical solutions.
+          </p>
+        </section>
+
+        <!-- Work Experience -->
+        <section class="mt-6">
+          <h2 class="resume-section-title">Work Experience</h2>
+          <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1">
+            <h3 class="font-bold text-heading text-base">
+              Data Analyst Intern <span class="font-normal text-muted">— Cadsetgo Design Tech Pvt. Ltd., Bhiwadi, Rajasthan</span>
+            </h3>
+            <span class="text-sm font-medium text-primary whitespace-nowrap">May 2026 — Jun 2026</span>
+          </div>
+          <ul class="mt-2 list-disc pl-5 space-y-1.5 text-sm leading-relaxed text-default/90">
+            <li>
+              Analyzed sales performance during a 45-day internship, identifying revenue trends and regional
+              performance gaps across product lines.
+            </li>
+            <li>
+              Cleaned and preprocessed multi-source sales datasets using Python (Pandas, NumPy), reducing data
+              inconsistencies by ~30% and improving reporting accuracy.
+            </li>
+            <li>
+              Built KPI dashboards to visualize monthly and quarterly sales metrics; performed EDA to surface
+              top-performing and underperforming product segments.
+            </li>
+            <li>
+              Compiled structured internship report documenting methodology, analysis pipeline, findings, and business
+              recommendations.
+            </li>
+          </ul>
+        </section>
+
+        <!-- Technical Skills -->
+        <section class="mt-6">
+          <h2 class="resume-section-title">Technical Skills</h2>
+          <dl class="space-y-1.5 text-sm leading-relaxed">
+            {
+              skillGroups.map(({ label, value }) => (
+                <div class="flex flex-col sm:flex-row sm:gap-2">
+                  <dt class="font-bold text-heading sm:min-w-[140px]">{label}:</dt>
+                  <dd class="text-default/90">{value}</dd>
+                </div>
+              ))
+            }
+          </dl>
+        </section>
+
+        <!-- Projects -->
+        <section class="mt-6">
+          <h2 class="resume-section-title">Projects</h2>
+          <div class="space-y-5">
+            {
+              resumeProjects.map((project) => (
+                <div>
+                  <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1">
+                    <div class="flex flex-wrap items-center gap-2">
+                      <h3 class="font-bold text-heading text-base">{project.name}</h3>
+                      <a
+                        href={project.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="text-xs font-medium text-primary hover:underline inline-flex items-center gap-1"
+                      >
+                        GitHub
+                        <Icon name="tabler:external-link" class="w-3.5 h-3.5" />
+                      </a>
+                    </div>
+                    <span class="text-xs sm:text-sm italic text-muted">{project.tech}</span>
+                  </div>
+                  <ul class="mt-1.5 list-disc pl-5 space-y-1 text-sm leading-relaxed text-default/90">
+                    {project.bullets.map((b) => (
+                      <li>{b}</li>
+                    ))}
+                  </ul>
+                </div>
+              ))
+            }
+          </div>
+        </section>
+
+        <!-- Education -->
+        <section class="mt-6">
+          <h2 class="resume-section-title">Education</h2>
+          <div class="space-y-3 text-sm">
+            <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1">
+              <div>
+                <h3 class="font-bold text-heading text-base">B.Tech — Artificial Intelligence &amp; Data Science</h3>
+                <p class="text-muted">Modern Institute of Technology and Research Centre, Rajasthan</p>
+              </div>
+              <div class="sm:text-right whitespace-nowrap">
+                <p class="font-medium text-primary">2023 — 2027</p>
+                <p class="text-muted">CGPA (Current): 8.3/10</p>
+              </div>
+            </div>
+            <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1">
+              <div>
+                <h3 class="font-bold text-heading text-base">Senior Secondary (Science — PCM)</h3>
+                <p class="text-muted">Achievers Academy, Rajasthan</p>
+              </div>
+              <div class="sm:text-right whitespace-nowrap">
+                <p class="font-medium text-primary">2021 — 2023</p>
+                <p class="text-muted">70%</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Industrial Training -->
+        <section class="mt-6">
+          <h2 class="resume-section-title">Industrial Training</h2>
+          <div class="space-y-2 text-sm">
+            {
+              trainings.map((t) => (
+                <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-0.5">
+                  <p class="text-default/90">
+                    <span class="font-semibold text-primary">{t.title}</span> — {t.org}
+                  </p>
+                  {t.period && <span class="text-muted whitespace-nowrap">{t.period}</span>}
+                </div>
+              ))
+            }
+          </div>
+        </section>
+      </article>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .resume-section-title {
+    font-size: 0.95rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--aw-color-text-heading);
+    padding-bottom: 0.35rem;
+    margin-bottom: 0.75rem;
+    border-bottom: 1.5px solid color-mix(in srgb, var(--aw-color-primary) 35%, transparent);
+  }
+
+  @media print {
+    :global(header),
+    :global(footer),
+    :global(#scroll-progress),
+    :global(aw-cursor-cat),
+    :global(.print-hide) {
+      display: none !important;
+    }
+
+    :global(body) {
+      background: #ffffff !important;
+      color: #111827 !important;
+    }
+
+    .resume-sheet {
+      border: none !important;
+      box-shadow: none !important;
+      padding: 0 !important;
+      background: #ffffff !important;
+      color: #111827 !important;
+    }
+
+    .resume-section-title {
+      color: #111827 !important;
+      border-bottom-color: #1e3a8a !important;
+    }
+  }
+</style>
+
+<script>
+  document.addEventListener('astro:page-load', () => {
+    const btn = document.querySelector<HTMLButtonElement>('[data-print-resume]');
+    if (!btn) return;
+    btn.addEventListener('click', () => window.print());
+  });
+</script>

@@ -1,0 +1,68 @@
+site:
+  name: Ritika Chawla
+  site: 'https://ritika-chawla.vercel.app'
+  base: '/'
+  trailingSlash: false
+
+# Default SEO metadata
+metadata:
+  title:
+    default: Ritika Chawla — Data Scientist & Developer
+    template: '%s — Ritika Chawla'
+  description: 'Portfolio of Ritika Chawla — Data Scientist specializing in Data Analytics, Power BI, Machine Learning, Computer Vision, and Full-Stack AI Applications.'
+  robots:
+    index: true
+    follow: true
+  openGraph:
+    site_name: Ritika Chawla
+    images:
+      - url: '~/assets/images/default.png'
+        width: 1200
+        height: 628
+    type: website
+  twitter:
+    cardType: summary_large_image
+
+i18n:
+  language: en
+  textDirection: ltr
+
+apps:
+  blog:
+    isEnabled: false
+    postsPerPage: 8
+
+    post:
+      isEnabled: true
+      permalink: '/%slug%'
+      robots:
+        index: true
+
+    list:
+      isEnabled: true
+      pathname: 'blog'
+      robots:
+        index: true
+
+    category:
+      isEnabled: true
+      pathname: 'category'
+      robots:
+        index: true
+
+    tag:
+      isEnabled: true
+      pathname: 'tag'
+      robots:
+        index: false
+
+    isRelatedPostsEnabled: true
+    relatedPostsCount: 4
+
+analytics:
+  vendors:
+    googleAnalytics:
+      id: null
+
+ui:
+  theme: 'system' # Values: "system" | "light" | "dark" | "light:only" | "dark:only"
